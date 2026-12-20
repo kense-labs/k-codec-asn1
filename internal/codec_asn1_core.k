@@ -16,7 +16,7 @@ fn decode_len_bytes(buf: const u8[:], pos: i64) -> i64, i64, bool {
     }
     var acc: i64 = 0;
     for i in nbytes {
-        acc = (acc << 8) | (buf[pos + 1 + i] as i64);
+        acc = (acc << 8) | (buf[pos + 1 + i]);
     }
     return acc, pos + 1 + nbytes, true;
 }

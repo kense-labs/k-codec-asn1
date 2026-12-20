@@ -16,5 +16,17 @@ fn main() {
     // High tag number 31 -> 0x1f 0x20 (tag 32), len 1, val 9
     let hi: u8[4] = [0x9f, 0x20, 1, 9];
     assert(codec_asn1::decode_tag(hi, tlv) == 0 && tlv.tag_class == 2 && tlv.tag_number == 32 && tlv.value_len == 1);
+
+    // Short buf, long high-tag overflow, missing/invalid length, multi-byte definite length
+    let too_short: u8[1] = [0x04];
+    assert(codec_asn1::decode_tag(too_short, tlv) == 1);
+    let hi_ovf: u8[6] = [0x9f, 0x81, 0x81, 0x81, 0x81, 0x01];
+    assert(codec_asn1::decode_tag(hi_ovf, tlv) == 1);
+    let no_len: u8[2] = [0x9f, 0x20];
+    assert(codec_asn1::decode_tag(no_len, tlv) == 2);
+    let bad_len: u8[2] = [0x04, 0x80];
+    assert(codec_asn1::decode_tag(bad_len, tlv) == 2);
+    let long_len: u8[5] = [0x04, 0x81, 0x02, 0xaa, 0xbb];
+    assert(codec_asn1::decode_tag(long_len, tlv) == 0 && tlv.value_len == 2 && tlv.value_offset == 3);
     print("E2E OK");
 }
