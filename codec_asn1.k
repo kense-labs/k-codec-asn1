@@ -1,7 +1,7 @@
 namespace codec_asn1;
 
 import std;
-import .internal.core;
+import .internal.codec_asn1_core;
 
 struct Asn1Tlv {
     tag_class:    i64  = 0,
@@ -45,7 +45,7 @@ fn decode_tag(buf: const u8[:], out: Asn1Tlv&) -> i64 {
             }
         }
     }
-    let vlen, val_off, ok = core::decode_len_bytes(buf, pos);
+    let vlen, val_off, ok = codec_asn1_core::decode_len_bytes(buf, pos);
     if !ok {
         return 2;
     }

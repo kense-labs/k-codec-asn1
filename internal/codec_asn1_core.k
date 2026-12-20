@@ -1,4 +1,4 @@
-namespace core;
+namespace codec_asn1_core;
 
 import std;
 
