@@ -1,6 +1,6 @@
 # k-codec-asn1
 
-K0270 · 抽象语法树 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0270 · 抽象语法树 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 ASN.1 TLV 标签-长度-值解码器，解析类别位、构造位、高标签号与短/长定长编码，严格拒绝截断与越界读取。
 
@@ -11,7 +11,7 @@ ASN.1 TLV 标签-长度-值解码器，解析类别位、构造位、高标签�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import codec_asn1;`：
 
 ```sh
-k add kense-labs/k-codec-asn1 --version "^0.1.0"
+k add kense-labs/k-codec-asn1 --version "^0.1.1"
 k lock
 k audit
 ```
