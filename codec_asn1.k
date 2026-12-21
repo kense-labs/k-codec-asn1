@@ -12,14 +12,14 @@ struct Asn1Tlv {
     total_len:    i64  = 0,
 }
 
-fn asn1_diagnostic(rc: i64) -> const u8[:] {
+inline fn asn1_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "truncated_header"; }
     if rc == 2 { return "invalid_length"; }
     return "truncated_value";
 }
 
-fn decode_tag(buf: const u8[:], out: Asn1Tlv&) -> i64 {
+inline fn decode_tag(buf: const u8[:], out: Asn1Tlv&) -> i64 {
     out = Asn1Tlv { .. };
     if buf.len < 2 {
         return 1;
