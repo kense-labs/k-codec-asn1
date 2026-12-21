@@ -2,6 +2,14 @@
 
 All notable changes to `k-codec-asn1` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `encode_len`, `encode_tlv`, `encode_bool`, `encode_octet_string`, `encode_int`, and `decode_int`.
+
+### Changed
+- Unrolled multi-byte definite length decoding in `internal/codec_asn1_core.k` without redundant bounds checks.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

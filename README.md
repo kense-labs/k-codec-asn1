@@ -21,7 +21,7 @@ ASN.1 TLV 标签-长度-值解码器，解析类别位、构造位、高标签�
 Install via the K package manager (`k >= 0.8.5`) with SemVer range resolution:
 
 ```sh
-k add kense-labs/k-codec-asn1 --version "^0.1.3"
+k add kense-labs/k-codec-asn1 --version "^0.2.0"
 k lock
 k audit
 ```

@@ -28,5 +28,22 @@ fn main() {
     assert(codec_asn1::decode_tag(bad_len, tlv) == 2);
     let long_len: u8[5] = [0x04, 0x81, 0x02, 0xaa, 0xbb];
     assert(codec_asn1::decode_tag(long_len, tlv) == 0 && tlv.value_len == 2 && tlv.value_offset == 3);
+
+    // Encoders and integer round-trip
+    for v in [-100000, -129, -128, -1, 0, 1, 127, 128, 255, 65535, 100000] {
+        var b: u8[>..] = [];
+        assert(codec_asn1::encode_int(v, b));
+        var got: i64 = 0; var tlen: i64 = 0;
+        assert(codec_asn1::decode_int(b, got, tlen) == 0 && got == v && tlen == b.len);
+    }
+    var buf: u8[>..] = [];
+    assert(codec_asn1::encode_bool(true, buf));
+    assert(codec_asn1::decode_tag(buf, tlv) == 0 && tlv.tag_number == 1 && tlv.value_len == 1 && buf[tlv.value_offset] == 0xff);
+    buf.clear();
+    assert(codec_asn1::encode_octet_string("abc", buf));
+    assert(codec_asn1::decode_tag(buf, tlv) == 0 && tlv.tag_number == 4 && buf[tlv.value_offset..tlv.total_len] == "abc");
+    buf.clear();
+    assert(codec_asn1::encode_tlv(2, false, 32, "x", buf));
+    assert(codec_asn1::decode_tag(buf, tlv) == 0 && tlv.tag_class == 2 && tlv.tag_number == 32 && tlv.value_len == 1);
     print("E2E OK");
 }

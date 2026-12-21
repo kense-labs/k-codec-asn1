@@ -7,10 +7,11 @@ fn law(index: i64, expected: bool, actual: bool, post: bool) {
 
 fn main() {
     var idx: i64 = 0;
+    var buf: u8[>..] = [];
     for cls in 4 {
         for declared in 0..4 {
             for actual_len in 0..4 {
-                var buf: u8[>..] = [];
+                buf.clear();
                 buf.push(((cls << 6) | 4) as! u8);
                 buf.push(declared as! u8);
                 for j in actual_len {
@@ -29,5 +30,14 @@ fn main() {
                 idx += 1;
             }
         }
+    }
+    for j in 32 {
+        buf.clear();
+        let x = j * 23 - 300;
+        let ok1 = codec_asn1::encode_int(x, buf);
+        var got: i64 = 0; var tlen: i64 = 0;
+        let rc = codec_asn1::decode_int(buf[..], got, tlen);
+        law(idx, true, ok1 && rc == 0, got == x && tlen == buf.len);
+        idx += 1;
     }
 }

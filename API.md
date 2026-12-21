@@ -3,8 +3,14 @@
 建议导入名为 `codec_asn1`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-decode_tag(input, options) -> Result
-asn1_diagnostic(error) -> Diagnostic
+decode_tag(buf: const u8[:], out: Asn1Tlv&) -> i64
+encode_len(vlen: i64, out: u8[>..]&) -> bool
+encode_tlv(tag_class: i64, constructed: bool, tag_number: i64, value: const u8[:], out: u8[>..]&) -> bool
+encode_bool(v: bool, out: u8[>..]&) -> bool
+encode_octet_string(data: const u8[:], out: u8[>..]&) -> bool
+encode_int(v: i64, out: u8[>..]&) -> bool
+decode_int(buf: const u8[:], out: i64&, total_len: i64&) -> i64
+asn1_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

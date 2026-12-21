@@ -1,6 +1,6 @@
 package {
     name = "codec_asn1"
-    version = "0.1.3"
+    version = "0.2.0"
     license = "MIT"
     edition = "2026"
     description = "K0270 K 抽象语法树 (数据格式与安全 / 二进制协议)"
