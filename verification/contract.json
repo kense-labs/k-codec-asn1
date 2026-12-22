@@ -4,5 +4,12 @@
   "mutant": [
     "if val_off + vlen > buf.len {",
     "if val_off + vlen > buf.len + 4 {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 96,
+    "prefix": 95,
+    "previousFull": 64,
+    "previousSource": "f750e2958f2e777750f4d402fe8eb10f4c829a6f",
+    "preservedRowsSha256": "d88fb2650f3f880c7f2fcfca46fcf7a3703299f254a2b48a72a2d75464f83768"
+  }
 }
